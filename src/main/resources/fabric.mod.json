@@ -1,19 +1,21 @@
 {
 	"schemaVersion": 1,
-	"id": "combat-hitboxes",
+	"id": "${id}",
 	"version": "${version}",
-	"name": "Combat Hitboxes",
+	"name": "${name}",
 	"description": "Modifies hitbox rendering to aid with attack timing and gauging your reach visually.",
 	"authors": [
 		"Sootysplash"
 	],
+	"contact": {
+		"homepage": "https://modrinth.com/mod/combat-hitboxes",
+		"sources": "https://github.com/sootysplash/combat-hitboxes",
+		"issues": "https://github.com/sootysplash/combat-hitboxes/issues"
+	},
 	"license": "Apache-2.0",
 	"icon": "assets/combat-hitboxes/icon.png",
 	"environment": "*",
 	"entrypoints": {
-		"main": [
-			"me.sootysplash.box.Main"
-		],
 		"modmenu": [
 			"me.sootysplash.box.ModMenu"
 		]
@@ -22,9 +24,8 @@
 		"combat-hitbox.mixins.json"
 	],
 	"depends": {
-		"fabricloader": ">=0.14.9",
-		"minecraft": ">=1.21.11",
-		"java": ">=17",
+		"fabricloader": ">=${loader}",
+		"minecraft": "${minecraft}",
         "cloth-config": "*"
 	}
 }

@@ -6,7 +6,11 @@
     "defaultRequire": 1
   },
   "client": [
+    "EntityRendererMixin",
+    "EntityRenderStateMixin",
     "HitBoxRenderMixin",
+    "MinecraftMixin",
+    "RenderSystemMixin",
     "StuckArrowMixin",
     "StuckStingerMixin"
   ]

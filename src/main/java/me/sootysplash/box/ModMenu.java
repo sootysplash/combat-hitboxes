@@ -29,13 +29,11 @@ public class ModMenu implements ModMenuApi {
                     .setSaveConsumer(newValue -> config.enabled = newValue)
                     .build());
 
-
             behavior.addEntry(cfgent.startBooleanToggle(Component.nullToEmpty("Render Eye Height"), config.renderEyeHeight)
                     .setDefaultValue(true)
                     .setTooltip(Component.nullToEmpty("Render the red line at the entity's eye height"))
                     .setSaveConsumer(newValue -> config.renderEyeHeight = newValue)
                     .build());
-
 
             behavior.addEntry(cfgent.startBooleanToggle(Component.nullToEmpty("Render Look Direction"), config.renderLookDir)
                     .setDefaultValue(true)
@@ -43,13 +41,11 @@ public class ModMenu implements ModMenuApi {
                     .setSaveConsumer(newValue -> config.renderLookDir = newValue)
                     .build());
 
-
             behavior.addEntry(cfgent.startBooleanToggle(Component.nullToEmpty("Target HitBox Color"), config.changeTargetColor)
                     .setDefaultValue(true)
                     .setTooltip(Component.nullToEmpty("Target hitbox color on targets?"))
                     .setSaveConsumer(newValue -> config.changeTargetColor = newValue)
                     .build());
-
 
             behavior.addEntry(cfgent.startBooleanToggle(Component.nullToEmpty("HitBox Hurt"), config.hitBoxHurt)
                     .setDefaultValue(false)
@@ -63,22 +59,10 @@ public class ModMenu implements ModMenuApi {
                     .setSaveConsumer(newValue -> config.lineLookDir = newValue)
                     .build());
 
-            behavior.addEntry(cfgent.startBooleanToggle(Component.nullToEmpty("Hide Stuck Arrows"), config.hideArrow)
-                    .setDefaultValue(false)
-                    .setTooltip(Component.nullToEmpty("Removes bee stingers and arrows visually from other players"))
-                    .setSaveConsumer(newValue -> config.hideArrow = newValue)
-                    .build());
-
-            behavior.addEntry(cfgent.startBooleanToggle(Component.nullToEmpty("Skip Fireworks"), config.hideFireworks)
-                    .setDefaultValue(false)
-                    .setTooltip(Component.nullToEmpty("Skips rendering hitboxes for fireworks"))
-                    .setSaveConsumer(newValue -> config.hideFireworks = newValue)
-                    .build());
-
-            behavior.addEntry(cfgent.startBooleanToggle(Component.nullToEmpty("Skip Items"), config.hideItems)
-                    .setDefaultValue(false)
-                    .setTooltip(Component.nullToEmpty("Skips rendering hitboxes for dropped items"))
-                    .setSaveConsumer(newValue -> config.hideItems = newValue)
+            behavior.addEntry(cfgent.startBooleanToggle(Component.nullToEmpty("Render Riding Pos"), config.ridingPos)
+                    .setDefaultValue(true)
+                    .setTooltip(Component.nullToEmpty("Render the yellow box at the riding pos when an entity is riding a vehicle"))
+                    .setSaveConsumer(newValue -> config.ridingPos = newValue)
                     .build());
 
 
@@ -91,13 +75,11 @@ public class ModMenu implements ModMenuApi {
                     .setSaveConsumer(newValue -> config.hitBoxColor = newValue)
                     .build());
 
-
             colors.addEntry(cfgent.startAlphaColorField(Component.nullToEmpty("Eye Color"), config.eyeColor)
                     .setDefaultValue(Color.RED.getRGB())
                     .setTooltip(Component.nullToEmpty("The hitbox eye height color"))
                     .setSaveConsumer(newValue -> config.eyeColor = newValue)
                     .build());
-
 
             colors.addEntry(cfgent.startAlphaColorField(Component.nullToEmpty("Look Direction Color"), config.lookColor)
                     .setDefaultValue(Color.BLUE.getRGB())
@@ -105,18 +87,22 @@ public class ModMenu implements ModMenuApi {
                     .setSaveConsumer(newValue -> config.lookColor = newValue)
                     .build());
 
-
             colors.addEntry(cfgent.startAlphaColorField(Component.nullToEmpty("Target Color"), config.targetBoxColor)
                     .setDefaultValue(Color.RED.getRGB())
                     .setTooltip(Component.nullToEmpty("The hitbox color when the entity is targeted"))
                     .setSaveConsumer(newValue -> config.targetBoxColor = newValue)
                     .build());
 
-
             colors.addEntry(cfgent.startAlphaColorField(Component.nullToEmpty("Hurt Color"), config.hurtBoxColor)
                     .setDefaultValue(Color.MAGENTA.getRGB())
                     .setTooltip(Component.nullToEmpty("The hitbox color when the entity is on hurt tick"))
                     .setSaveConsumer(newValue -> config.hurtBoxColor = newValue)
+                    .build());
+
+            colors.addEntry(cfgent.startAlphaColorField(Component.nullToEmpty("Riding Color"), config.ridingColor)
+                    .setDefaultValue(Color.YELLOW.getRGB())
+                    .setTooltip(Component.nullToEmpty("The hitbox segment color when the entity has a vehicle"))
+                    .setSaveConsumer(newValue -> config.ridingColor = newValue)
                     .build());
 
 
@@ -147,21 +133,40 @@ public class ModMenu implements ModMenuApi {
                     .setSaveConsumer(newValue -> config.line2 = newValue)
                     .build());
 
-            ConfigCategory outline = builder.getOrCreateCategory(Component.nullToEmpty("Outline"));
 
-            outline.addEntry(cfgent.startBooleanToggle(Component.nullToEmpty("Outline Enabled"), config.outlineEnabled)
+            ConfigCategory extras = builder.getOrCreateCategory(Component.nullToEmpty("Extras"));
+
+            extras.addEntry(cfgent.startBooleanToggle(Component.nullToEmpty("Skip Stuck Arrows"), config.hideArrow)
+                    .setDefaultValue(false)
+                    .setTooltip(Component.nullToEmpty("Skip drawing bee stingers and arrows on other players"))
+                    .setSaveConsumer(newValue -> config.hideArrow = newValue)
+                    .build());
+
+            extras.addEntry(cfgent.startBooleanToggle(Component.nullToEmpty("Skip Fireworks"), config.hideFireworks)
+                    .setDefaultValue(false)
+                    .setTooltip(Component.nullToEmpty("Skips rendering hitboxes for fireworks"))
+                    .setSaveConsumer(newValue -> config.hideFireworks = newValue)
+                    .build());
+
+            extras.addEntry(cfgent.startBooleanToggle(Component.nullToEmpty("Skip Items"), config.hideItems)
+                    .setDefaultValue(false)
+                    .setTooltip(Component.nullToEmpty("Skips rendering hitboxes for dropped items"))
+                    .setSaveConsumer(newValue -> config.hideItems = newValue)
+                    .build());
+
+            extras.addEntry(cfgent.startBooleanToggle(Component.nullToEmpty("Outline Enabled"), config.outlineEnabled)
                     .setDefaultValue(false)
                     .setTooltip(Component.nullToEmpty("Enable hitbox outlines"))
                     .setSaveConsumer(newValue -> config.outlineEnabled = newValue)
                     .build());
 
-            outline.addEntry(cfgent.startAlphaColorField(Component.nullToEmpty("Outline Color"), config.outlineColor)
+            extras.addEntry(cfgent.startAlphaColorField(Component.nullToEmpty("Outline Color"), config.outlineColor)
                     .setDefaultValue(Color.BLACK.getRGB())
                     .setTooltip(Component.nullToEmpty("The hitbox's outline color"))
                     .setSaveConsumer(newValue -> config.outlineColor = newValue)
                     .build());
 
-            outline.addEntry(cfgent.startFloatField(Component.nullToEmpty("Outline Size Multiplier"), config.outlineMultiplier)
+            extras.addEntry(cfgent.startFloatField(Component.nullToEmpty("Outline Size Multiplier"), config.outlineMultiplier)
                     .setDefaultValue(2)
                     .setMin(Math.nextUp(1))
                     .setMax(10F)

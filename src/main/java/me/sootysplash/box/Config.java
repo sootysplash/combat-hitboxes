@@ -2,7 +2,6 @@ package me.sootysplash.box;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import me.shedaniel.autoconfig.ConfigData;
 import net.fabricmc.loader.api.FabricLoader;
 
 import java.awt.*;
@@ -31,6 +30,8 @@ public class Config {
     public boolean renderEyeHeight = true;
     public boolean renderLookDir = true;
     public boolean lineLookDir = true;
+    public boolean ridingPos = true;
+    public int ridingColor = Color.YELLOW.getRGB();
     public int hurtBoxColor = Color.MAGENTA.getRGB();
     public float line1 = 2.5f;
     public double distFor2 = 32;
@@ -44,7 +45,6 @@ public class Config {
             Files.writeString(file, GSON.toJson(this));
         } catch (IOException e) {
             Main.LOGGER.error("CombatHitboxes could not save the config.");
-            throw new RuntimeException(e);
         }
     }
 
@@ -57,7 +57,6 @@ public class Config {
                 instance = new Config();
             }
         }
-
         return instance;
     }
 
